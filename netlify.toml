@@ -1,0 +1,91 @@
+[build]
+  publish = "."
+  command = ""
+
+# Old pages from the previous website
+[[redirects]]
+  from = "/fields-of-Operation.html"
+  to = "/businesses.html"
+  status = 301
+[[redirects]]
+  from = "/shipping-trading.html"
+  to = "/businesses.html#shipping"
+  status = 301
+[[redirects]]
+  from = "/finance.html"
+  to = "/businesses.html#finance"
+  status = 301
+[[redirects]]
+  from = "/health.html"
+  to = "/businesses.html#healthcare"
+  status = 301
+[[redirects]]
+  from = "/ithouse.html"
+  to = "/businesses.html#technology"
+  status = 301
+[[redirects]]
+  from = "/technology-creative.html"
+  to = "/businesses.html#technology"
+  status = 301
+[[redirects]]
+  from = "/food-beverage.html"
+  to = "/businesses.html#track-record"
+  status = 301
+[[redirects]]
+  from = "/blue.html"
+  to = "/sustainability.html"
+  status = 301
+[[redirects]]
+  from = "/career.html"
+  to = "/careers.html"
+  status = 301
+[[redirects]]
+  from = "/media-center.html"
+  to = "/about.html"
+  status = 301
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/privacy.html"
+  status = 301
+[[redirects]]
+  from = "/terms-conditions.html"
+  to = "/terms.html"
+  status = 301
+[[redirects]]
+  from = "/search.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/tr/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/fr/*"
+  to = "/fr/404.html"
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
