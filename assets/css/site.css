@@ -320,6 +320,26 @@ body.plain main { padding-top: var(--header); }
 @media (max-width: 1020px) { .values { grid-template-columns: 1fr 1fr; } .values li, .values li + li { padding: 24px 22px 26px 0; border-left: 0; border-bottom: 1px solid var(--line); } }
 @media (max-width: 760px) { .mv, .values { grid-template-columns: 1fr; } }
 
+/* ---------- UN goals ---------- */
+.sdgs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sdg { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; padding: 32px; background: var(--sea-2); border-top: 3px solid var(--red); }
+.sdg-num { display: flex; flex-direction: column; align-items: flex-start; min-width: 92px; }
+.sdg-num span { font-family: var(--ui); font-size: 13px; font-weight: 600; letter-spacing: .06em; color: #9fb3bd; }
+.sdg-num b { font-family: var(--head); font-weight: 400; font-size: 72px; line-height: 1; color: #fff; }
+.sdg h3 { font-size: 24px; font-weight: 500; margin-bottom: 10px; }
+.sdg p { margin: 0; color: #c9d6dc; }
+@media (max-width: 880px) { .sdgs { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .sdg { grid-template-columns: 1fr; gap: 12px; padding: 26px; } }
+
+/* ---------- Photo zoom ---------- */
+img[data-zoom] { cursor: zoom-in; }
+.zoom { position: fixed; inset: 0; z-index: 100; background: rgba(6, 18, 25, .94); display: grid; place-items: center; padding: 56px 20px; cursor: zoom-out; }
+.zoom[hidden] { display: none; }
+.zoom img { max-width: min(1600px, 100%); max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }
+.zoom-close { position: absolute; top: 14px; right: 16px; width: 46px; height: 46px; background: transparent; border: 1px solid rgba(255, 255, 255, .5); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+.zoom-close:hover { background: var(--red); border-color: var(--red); }
+@media (prefers-reduced-motion: no-preference) { .zoom:not([hidden]) img { animation: zoomin .35s var(--ease) both; } @keyframes zoomin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } } }
+
 /* ---------- Commitments ---------- */
 .commit { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink); }
 .commit li { display: grid; grid-template-columns: 4fr 8fr; gap: 12px 56px; padding: 30px 0; border-bottom: 1px solid var(--line); }

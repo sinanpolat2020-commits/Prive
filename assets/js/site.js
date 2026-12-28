@@ -61,6 +61,27 @@
     }
   }
 
+  // Photo zoom (tap or click to view full screen)
+  var zoom = document.querySelector('.zoom');
+  if (zoom) {
+    var zimg = zoom.querySelector('img'), lastFocus = null;
+    function openZoom(el) {
+      lastFocus = el; zimg.src = el.getAttribute('data-zoom'); zimg.alt = el.alt || '';
+      zoom.hidden = false; body.classList.add('menu-open-lock'); document.documentElement.style.overflow = 'hidden';
+      zoom.querySelector('.zoom-close').focus();
+    }
+    function closeZoom() {
+      zoom.hidden = true; document.documentElement.style.overflow = ''; zimg.removeAttribute('src');
+      if (lastFocus) lastFocus.focus();
+    }
+    document.querySelectorAll('img[data-zoom]').forEach(function (el) {
+      el.addEventListener('click', function () { openZoom(el); });
+      el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openZoom(el); } });
+    });
+    zoom.addEventListener('click', closeZoom);
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !zoom.hidden) closeZoom(); });
+  }
+
   // Background videos
   function startVideo(v) {
     if (!v || reduce) return;
