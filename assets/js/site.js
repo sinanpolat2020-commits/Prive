@@ -34,6 +34,22 @@
     });
   }
 
+  // Language: remember the visitor's choice, and suggest the other language once
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  document.querySelectorAll('[data-setlang]').forEach(function (a) {
+    a.addEventListener('click', function () { store('ph-lang', a.getAttribute('data-setlang')); });
+  });
+  var hint = document.querySelector('.lang-hint');
+  if (hint && !store('ph-lang') && !store('ph-lang-hint')) {
+    var langs = (navigator.languages || [navigator.language || '']).map(function (l) { return String(l).toLowerCase(); });
+    var prefersFr = langs.length && langs[0].indexOf('fr') === 0;
+    var show = hint.getAttribute('data-for') === 'fr' ? prefersFr : !prefersFr;
+    if (show) {
+      setTimeout(function () { hint.hidden = false; }, 1200);
+      hint.querySelector('button').addEventListener('click', function () { hint.hidden = true; store('ph-lang-hint', '1'); });
+    }
+  }
+
   // Background videos
   function startVideo(v) {
     if (!v || reduce) return;
