@@ -249,17 +249,24 @@ body.plain main { padding-top: var(--header); }
 }
 
 /* ---------- Chart band (offices) ---------- */
-.chart-band { margin: 0 0 clamp(36px, 5vw, 56px); border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); background: var(--white); }
+.chart-band { margin: 0 0 clamp(36px, 5vw, 56px); border-top: 1.5px solid var(--ink); background: #e8eff0; overflow: hidden; }
 .chart-band svg { width: 100%; height: auto; }
-.chart .grat { stroke: #dfe6e4; stroke-width: 1; fill: none; }
-.chart .grat-label { font-family: var(--ui); font-size: 11px; fill: #9eaaa8; font-feature-settings: "tnum" 1; }
-.chart .contour { stroke: #cfd9d7; stroke-width: 1; fill: none; }
-.chart .course { stroke: var(--red); stroke-width: 2.2; fill: none; }
-.chart .course-shadow { stroke: var(--red); stroke-width: 1; fill: none; stroke-dasharray: 2 6; opacity: .5; }
-.chart .port rect { fill: var(--red); }
-.chart .port circle { fill: none; stroke: var(--red); stroke-width: 1; opacity: .5; }
-.chart .port-name { font-family: var(--ui); font-weight: 650; font-size: 17px; fill: var(--ink); }
-.chart .port-pos { font-family: var(--ui); font-size: 12.5px; fill: var(--muted); font-feature-settings: "tnum" 1; }
+.chart .sea { fill: #e8eff0; }
+.chart .grat { stroke: #d6e1e2; stroke-width: 1; fill: none; }
+.chart .grat-label { font-family: var(--ui); font-size: 11px; fill: #8fa2a5; font-feature-settings: "tnum" 1; paint-order: stroke; stroke: #fbfbf9; stroke-width: 4px; stroke-linejoin: round; }
+.chart .land { fill: #fbfbf9; stroke: #b8c6c8; stroke-width: .8; stroke-linejoin: round; }
+.chart .borders { fill: none; stroke: #dde3e2; stroke-width: .7; stroke-linejoin: round; }
+.chart .course { stroke: var(--red); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.chart .course-shadow { stroke: rgba(14, 42, 57, .14); stroke-width: 5; fill: none; stroke-linecap: round; transform: translate(0, 3px); }
+.chart .port rect { fill: var(--red); stroke: #fff; stroke-width: 2; }
+.chart .port.office rect { fill: #fff; stroke: var(--red); stroke-width: 3; }
+.chart .port circle { fill: none; stroke: var(--red); stroke-width: 1.2; opacity: .5; }
+.chart .port-name, .chart .port-role, .chart .legend text { paint-order: stroke; stroke: #fbfbf9; stroke-width: 5px; stroke-linejoin: round; }
+.chart .port-name { font-family: var(--head); font-weight: 500; font-size: 22px; fill: var(--ink); }
+.chart .port-role { font-family: var(--ui); font-size: 13px; fill: var(--muted); }
+.chart .legend text { font-family: var(--ui); font-size: 13px; fill: var(--graphite); stroke: #e8eff0; }
+.chart .legend .lg-hq { fill: var(--red); }
+.chart .legend .lg-of { fill: #fff; stroke: var(--red); stroke-width: 2.5; }
 @media (max-width: 700px) { .chart-band { display: none; } }
 
 /* ---------- Offices ---------- */
